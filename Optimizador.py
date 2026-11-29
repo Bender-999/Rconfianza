@@ -1,6 +1,7 @@
 import simulador as sim
 import identificacion as id
 import numpy as np
+import calc
 
 _b = None
 _c = None
@@ -17,6 +18,7 @@ def comparar(fx,fx0,taylorx):
     
 
 def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=None):
+    
     n=0
     residuo=1.0
     dresiduo=1.0
@@ -27,13 +29,14 @@ def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=
     global _b,_c
 
     while dresiduo >tol and n<nmax:
+        calc.gamma(x0)
         dxmas={nombre_parametro:x0+h}
         dxmenos={nombre_parametro:x0-h}
         dx0={nombre_parametro:x0}
 
-        varmas = sim.simular(dxmas,timeref,salida)
-        var0 = sim.simular(dx0,timeref,salida)
-        varmenos = sim.simular(dxmenos,timeref,salida)
+        varmas = sim.simular(dxmas,timeref,salida)[0]
+        var0 = sim.simular(dx0,timeref,salida)[0]
+        varmenos = sim.simular(dxmenos,timeref,salida)[0]
 
         resmas = id.fobj(varref, timeref,varmas)
         resmenos = id.fobj(varref,timeref,varmenos)
@@ -56,7 +59,7 @@ def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=
             if lim<=0:
                 lim=0
             dlim={nombre_parametro:lim}
-            varx=sim.simular(dlim,timeref,salida)
+            varx=sim.simular(dlim,timeref,salida)[0]
             taylorx=tayloraprox(res0,x0,lim)
             resx=id.fobj(varref,timeref,varx)
             #print(f"Caution ha intentado salir de la zona de confort,avance:{term_avance}")

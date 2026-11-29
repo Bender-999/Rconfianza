@@ -35,14 +35,17 @@ def simular(parametros: dict, t: np.ndarray, salida: str) -> np.ndarray:
     _fmu.reset()
     # Simula con los parametros dados, y salidas dadas, en el tiempo especificado
     res = fmpy.simulate_fmu(filename=config.UNZIP,model_description=_md,fmu_instance=_fmu,start_values=parametros_n,
-                            start_time=t[0],stop_time=t[-1],output=[salida],relative_tolerance=1e-8,
+                            start_time=t[0],stop_time=t[-1],output=salida,relative_tolerance=1e-8,
                             output_interval=t[1]-t[0])
     #separamos salidas del tiempo
-    res_salida = res[salida]
+    #print(res)
+    res_salida1 = res["Theta"]
+    res_salida2=res["w"]
     t_sim = res["time"]
     #interpolacion de salidas en los puntos de tiempo dado
-    resinterp = np.interp(t,t_sim,res_salida)
-    return resinterp
+    resinterp1 = np.interp(t,t_sim,res_salida1)
+    resinterp2 = np.interp(t,t_sim,res_salida2)
+    return resinterp1, resinterp2
 
 def cerrar():
     # Libera la .dll
@@ -57,11 +60,11 @@ if __name__=="__main__":
     cargar()
     t = np.linspace(0,10,1001)
     Cd = [0.1,2]
-    salida = "Theta"
+    salida = ["Theta","w"]
     for cd in Cd:
         parametro={"Cd":cd}
         start = tm.perf_counter()
-        theta = simular(parametro,t,salida)
+        theta = simular(parametro,t,salida)[0]
         end = tm.perf_counter()
         elapsed=end-start
         print(f"Simulación con Cd={cd}, ha tardado en simular={elapsed} segundos")

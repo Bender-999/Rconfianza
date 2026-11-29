@@ -22,6 +22,7 @@ def _tarea(x0):
     """Una tarea: optimiza desde x0 con la configuración común."""
     c = _cfg
     # ↓ ÚNICA línea que depende de tu Optimizador.min: el orden tiene que ser el de su definición
+
     return Optimizador.mini(x0, c["nombre_parametro"], c["varref"], c["timeref"], c["salida"],
                            c["h"], c["tol"], c["nmax"], c["r0"])
 

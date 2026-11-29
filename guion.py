@@ -6,15 +6,18 @@ import simulador
 import generarfmu
 import agents
 import identificacion
+import calc
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 # --- Problema ---
 parametros = "Cd"
-salida = "Theta"
+salida = ["Theta","w"]
 L=0.4
 m=0.005
 A=(0.004**2)*np.pi
+rho=1.2
+calc.valpendul(L,m,A,rho)
 #cd_real = 0.7                         # con el que se generan los datos de prueba
 #timeref = np.linspace(0, 10, 1001)    # paso 0.01 s exacto
 
@@ -38,8 +41,8 @@ if __name__ == "__main__":
     thetaref = df["theta"].to_numpy()
     thetaref= thetaref[:182]
     #thetaref = simulador.simular({parametros: cd_real}, timeref, salida)
-    plt.plot(timeref,thetaref)
-    plt.show()
+    #plt.plot(timeref,thetaref)
+    #plt.show()
     t0 = time.perf_counter()
     x0s, resultados = agents.multistart(
         num_agentes=num_agentes, rango=rango,
@@ -62,8 +65,8 @@ if __name__ == "__main__":
     Cd=np.linspace(0.1,2,101)
     fobj=np.zeros(len(Cd))
     for i in range(len(Cd)):
-        var =simulador.simular({"Cd":Cd[i]},timeref,salida)
-        fobj[i]=identificacion.fobj(thetaref,timeref,var)
+        var1,var2 =simulador.simular({"Cd":Cd[i]},timeref,salida)
+        fobj[i]=identificacion.fobj(thetaref,timeref,var1)
     plt.plot(Cd,fobj)
     plt.show()
     
