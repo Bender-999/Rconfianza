@@ -1,7 +1,7 @@
 import simulador as sim
 import identificacion as id
 import numpy as np
-import calc
+
 
 _b = None
 _c = None
@@ -29,17 +29,17 @@ def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=
     global _b,_c
 
     while dresiduo >tol and n<nmax:
-        calc.gamma(x0)
-        dxmas={nombre_parametro:x0+h}
-        dxmenos={nombre_parametro:x0-h}
+
+        # dxmas={nombre_parametro:x0+h}
+        # dxmenos={nombre_parametro:x0-h}
         dx0={nombre_parametro:x0}
 
-        varmas = sim.simular(dxmas,timeref,salida)[0]
-        var0 = sim.simular(dx0,timeref,salida)[0]
-        varmenos = sim.simular(dxmenos,timeref,salida)[0]
+        # varmas,S1mas = sim.simular(dxmas,timeref,salida)
+        var0,S10,T10 = sim.simular(dx0,timeref,salida)
+        # varmenos,S1menos = sim.simular(dxmenos,timeref,salida)
 
-        resmas = id.fobj(varref, timeref,varmas)
-        resmenos = id.fobj(varref,timeref,varmenos)
+        # resmas = id.fobj(varref, timeref,varmas)
+        # resmenos = id.fobj(varref,timeref,varmenos)
         res0 = id.fobj(varref,timeref,var0)
         residuo = id.fobj(varref,timeref,var0)
         residuolist[n]=residuo
@@ -47,7 +47,13 @@ def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=
         if dresiduo<tol:
             break
 
-        _b,_c = id.coef_taylor(resmas,res0,resmenos,h)
+        _b = id.derfobj(varref,timeref,var0,S10)
+        # bmas = id.derfobj(varref,timeref,varmas,S1mas)
+        # bmenos = id.derfobj(varref,timeref,varmenos,S1menos)
+        #_c = id.secdercentrada(bmas,bmenos,h)
+        _c=id.secdrfobj(varref,timeref,var0,S10,T10)
+
+        #_b,_c = id.coef_taylor(resmas,res0,resmenos,h)
         
         
         if _c>0:

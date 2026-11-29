@@ -40,12 +40,14 @@ def simular(parametros: dict, t: np.ndarray, salida: str) -> np.ndarray:
     #separamos salidas del tiempo
     #print(res)
     res_salida1 = res["Theta"]
-    res_salida2=res["w"]
+    res_salida2=res["S1"]
+    res_salida3=res["T1"]
     t_sim = res["time"]
     #interpolacion de salidas en los puntos de tiempo dado
     resinterp1 = np.interp(t,t_sim,res_salida1)
     resinterp2 = np.interp(t,t_sim,res_salida2)
-    return resinterp1, resinterp2
+    resinterp3 = np.interp(t,t_sim,res_salida3)
+    return resinterp1, resinterp2, resinterp3
 
 def cerrar():
     # Libera la .dll
