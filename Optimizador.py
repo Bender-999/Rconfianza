@@ -34,9 +34,9 @@ def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=
         # dxmenos={nombre_parametro:x0-h}
         dx0={nombre_parametro:x0}
 
-        # varmas,S1mas = sim.simular(dxmas,timeref,salida)
+        # varmas,S1mas = sim.simular(dxmas,timeref,salida)[:2]
         var0,S10,T10 = sim.simular(dx0,timeref,salida)
-        # varmenos,S1menos = sim.simular(dxmenos,timeref,salida)
+        # varmenos,S1menos = sim.simular(dxmenos,timeref,salida)[:2]
 
         # resmas = id.fobj(varref, timeref,varmas)
         # resmenos = id.fobj(varref,timeref,varmenos)
@@ -50,7 +50,7 @@ def mini(x0,nombre_parametro:str,varref,timeref,salida: str,h,tol,nmax,r0,r0max=
         _b = id.derfobj(varref,timeref,var0,S10)
         # bmas = id.derfobj(varref,timeref,varmas,S1mas)
         # bmenos = id.derfobj(varref,timeref,varmenos,S1menos)
-        #_c = id.secdercentrada(bmas,bmenos,h)
+        # _c = id.secdercentrada(bmas,bmenos,h)
         _c=id.secdrfobj(varref,timeref,var0,S10,T10)
 
         #_b,_c = id.coef_taylor(resmas,res0,resmenos,h)

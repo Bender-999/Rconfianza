@@ -63,10 +63,11 @@ if __name__ == "__main__":
     plt.show()
     Cd=np.linspace(0.1,2,101)
     fobj=np.zeros(len(Cd))
+    """
     for i in range(len(Cd)):
         var1 =simulador.simular({"Cd":Cd[i]},timeref,salida)[0]
         fobj[i]=identificacion.fobj(thetaref,timeref,var1)
     plt.plot(Cd,fobj)
     plt.show()
-    
+    """
     simulador.cerrar()
